@@ -1,0 +1,22 @@
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: resolva-db
+    restart: always
+    environment:
+      POSTGRES_USER: resolva
+      POSTGRES_PASSWORD: resolva123
+      POSTGRES_DB: resolva
+    ports:
+      - "5434:5432"
+    volumes:
+      - resolva_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolva -d resolva"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  resolva_data:
