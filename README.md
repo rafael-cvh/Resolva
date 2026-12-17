@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Resolva é um Sistema de Gerenciamento de Chamados
 
-## Getting Started
+É um sistema web desenvolvido como atividade avaliativa para disciplina de Front-End do IFMA.
+O objetivo do projeto é permitir o gerenciamento de chamados de suporte técnico, com diferentes formas de acesso para administradores, técnicos e os clientes.
 
-First, run the development server:
+# tecnologias utilizadas
+Next.js 
+typeScript
+Tailwind CSS
+shadcn/ui
+Better Auth
+Prisma ORM
+PostgreSQL
+
+# Funcionalidades
+
+Cadastro, login e logout de usuários.
+Dashboard mostrando indicadores de chamados.
+Cadastro, listagem, edição e exclusão de chamados.
+Visualização detalhada dos chamados.
+poder alterar de status: aberto, em andamento e concluído.
+Definição de prioridade: baixa, média e alta.
+Atribuição dos técnicos aos chamados.
+Gerenciamento de usuários e seus perfis.
+Buscar por título, status e prioridade.
+
+# Perfis do sistema
+Administrador:
+Visualiza e gerencia todos os chamados.
+Atribui técnicos aos chamados.
+Gerencia os perfis dos usuários.
+
+Técnico:
+Visualiza os chamados atribuídos a ele.
+Pode atualizar o status dos chamados sob sua responsabilidade.
+
+Solicitante/cliente
+Visualiza seus próprios chamados.
+Pode criar chamados.
+Pode editar e excluir seus chamados caso estejam  abertos.
+
+# Como executar o projeto
+
+# 1. requisitos necessarios
+
+Bun instalado.
+Docker Desktop instalado e em execução (caso seja windows)
+Git instalado.
+
+# 2. clonar o repositório
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/rafael-cvh/Resolva.git
+cd resolva
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+# 3. instalar as dependências
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+bun install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Configurar as variáveis de ambiente
 
-## Learn More
+Crie um arquivo `.env` na raiz do projeto e copie o texto de .env.example, depois gere sua chave do Better:
 
-To learn more about Next.js, take a look at the following resources:
+```env
+DATABASE_URL="postgresql://resolva:resolva123@localhost:5434/resolva?schema=public"
+BETTER_AUTH_URL="http://localhost:3001"
+BETTER_AUTH_SECRET=
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# 5. Iniciar o banco de dados
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+docker compose up -d
+```
 
-## Deploy on Vercel
+# 6. Aplicar as migrações e gerar o Prisma Client
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+bunx prisma migrate deploy --config prisma7.config.ts
+bunx prisma generate --config prisma7.config.ts
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# 7. Iniciar a aplicação
+
+```bash
+bun dev
+```
+Acessar: http://localhost:3001
+
